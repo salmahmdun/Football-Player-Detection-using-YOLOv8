@@ -1,7 +1,41 @@
-env
-models/
-data/
-outputs/
+# Python
 __pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# YOLO outputs
+runs/
+outputs/
+
+# Model weights
 *.pt
+*.pth
+*.onnx
+
+# Large datasets and media
+data/dataset/
+data/videos/
+data/inference/
+
+# Temporary files
 *.log
+*.tmp
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large dataset archives
+data/raw/*.zip

@@ -2,31 +2,41 @@
 
 ---
 
-✒️ **Author:** Salma Hamdun | **Date:** 30/6/2026 | **Version:** 1.0
+<p align="center">
+  <b>Multi-Class Football Object Detection using YOLOv8</b>
+</p>
+
+<p align="center">
+  <img src="Assets/results.png" width="750">
+</p>
+
+---
+
+✒️ **Author:** Salma Hamdun | 📅 **Date:** 30/06/2026 | 🔖 **Version:** 1.0
 
 ---
 
 ## 📑 Table of Contents
 
 - [🎥 Demo](#-demo)
-- [📌 Project Overview & Introduction](#1-project-overview--introduction)
-- [📋 Prerequisites](#2-prerequisites)
-- [📚 Libraries](#3-libraries)
-- [⚽ Dataset Structure](#4-dataset-structure)
-- [🚀 Computer Vision Workflow](#5-computer-vision-workflow)
-- [🏗️ System Architecture](#6-system-architecture)
-- [📂 Project Structure](#7-project-structure)
-- [🧠 Model Information](#8-model-information)
-- [🎯 Object Detection Pipeline](#9-object-detection-pipeline)
-- [🏃 Object Tracking Pipeline](#10-object-tracking-pipeline)
-- [📊 Evaluation Pipeline](#11-evaluation-pipeline)
-- [📈 Model Performance & Results](#12-model-performance--results)
-- [⚙️ Environment Setup](#13-environment-setup)
-- [📦 Requirements](#14-requirements)
-- [🎯 Development Plan](#15-development-plan)
-- [🧠 Computer Vision Concepts Applied](#16-computer-vision-concepts-applied)
-- [🎯 First Coding Goals](#17-first-coding-goals)
-- [✅ Expected Final Result](#18-expected-final-result)
+- [📌 Project Overview](#1-project-overview)
+- [🎯 Project Objectives](#2-project-objectives)
+- [📋 Prerequisites](#3-prerequisites)
+- [📚 Libraries and Technologies](#4-libraries-and-technologies)
+- [⚽ Dataset](#5-dataset)
+- [🚀 Computer Vision Workflow](#6-computer-vision-workflow)
+- [🏗️ System Architecture](#7-system-architecture)
+- [📂 Project Structure](#8-project-structure)
+- [🧠 Model Information](#9-model-information)
+- [🎯 Object Detection Pipeline](#10-object-detection-pipeline)
+- [🔍 Inference](#11-inference)
+- [📊 Evaluation](#12-evaluation)
+- [📈 Model Performance and Results](#13-model-performance-and-results)
+- [⚙️ Environment Setup](#14-environment-setup)
+- [▶️ Usage](#15-usage)
+- [📦 Requirements](#16-requirements)
+- [🧠 Computer Vision Concepts Applied](#17-computer-vision-concepts-applied)
+- [✅ Expected Final Result](#18-expected-final-results)
 - [🔮 Future Improvements](#19-future-improvements)
 - [📌 Final Notes](#20-final-notes)
 
@@ -34,65 +44,108 @@
 
 # 🎥 Demo
 
-This project focuses on football player detection and tracking using YOLOv8.
+This project uses a fine-tuned YOLOv8 object detection model to detect football-related objects from images and videos.
 
-The model is capable of:
+The model detects five classes:
 
-- Detecting football players
-- Detecting goalkeepers
-- Detecting referees
-- Detecting coaches
-- Detecting the football
-- Supporting real-time object tracking
-- Providing a foundation for football analytics
-
-These are some randome images of its results :
-<img src='![test1](Assets/random_test1.jpg)'>
-<img src='![test2](Assets/random_test2.jpg)'>
-<img src='![test3](Assets/random_test3.jpg)'>
-<img src='![test4](Assets/random_test4.jpg)'>
-<img src='![test5](Assets/random_test5.jpg)'>
-
-### Demo Assets
-
-```text
-Assets/
-├── results.png
-├── confusion_matrix.png
-├── random_test1.png
-├── random_test2.png
-├── random_test3.png
-├── random_test4.png
-├── random_test5.png
-└── val_batch0_pred.jpg
-```
+- ⚽ Ball
+- 👤 Player
+- 🧤 Goalkeeper
+- 🧑‍🏫 Coach
+- 🏁 Referee
 
 ---
 
-# 1. 📌 Project Overview & Introduction
+## 🖼️ Image Detection Results
 
-## 👀 Project Overview
+<p align="center">
+  <img src="Assets/random_test1.png" width="32%">
+  <img src="Assets/random_test2.png" width="32%">
+  <img src="Assets/random_test3.png" width="32%">
+</p>
 
-Football analytics has become one of the most important applications of Computer Vision and Artificial Intelligence.
+<p align="center">
+  <img src="Assets/random_test4.png" width="32%">
+  <img src="Assets/random_test5.png" width="32%">
+</p>
 
-This project demonstrates how modern object detection models can automatically identify and track football entities using YOLOv8.
+---
 
-The model detects:
+## 🎬 Video Inference
 
-- Players
-- Goalkeepers
-- Referees
-- Coaches
-- Football
+The trained model was also tested on football videos to perform frame-by-frame object detection.
 
-The project covers a complete computer vision workflow:
+### Video 1
 
-- Dataset preparation
-- Data preprocessing
-- Model training
-- Evaluation
-- Inference
-- Tracking preparation
+<p align="center">
+  <video src="Assets/istockphoto-1426217303-640_adpp_is.mp4" width="700" controls></video>
+</p>
+
+### Video 2
+
+<p align="center">
+  <video src="Assets/istockphoto-1858962759-640_adpp_is.mp4" width="700" controls></video>
+</p>
+
+> **Note:** GitHub README pages may not render HTML video players consistently. If the videos do not play directly, they can be opened from the repository's `Assets/` folder.
+
+---
+
+## 📊 Training Results
+
+<p align="center">
+  <img src="Assets/results.png" width="750">
+</p>
+
+---
+
+## 🔥 Confusion Matrix
+
+<p align="center">
+  <img src="Assets/confusion_matrix.png" width="650">
+</p>
+
+---
+
+## 🔍 Validation Predictions
+
+<p align="center">
+  <img src="Assets/val_batch0_pred.jpg" width="750">
+</p>
+
+---
+
+# 1. 📌 Project Overview
+
+Football is a challenging Computer Vision environment due to:
+
+- Multiple objects appearing simultaneously
+- Small objects such as the football
+- Different camera angles
+- Player occlusion
+- Similar visual appearances between players and goalkeepers
+- Fast movement and changing scenes
+
+This project implements an end-to-end multi-class object detection system using YOLOv8.
+
+The model was fine-tuned to detect football-related entities from images and videos.
+
+The project covers a complete Computer Vision workflow:
+
+```text
+Dataset Preparation
+        ↓
+Model Training
+        ↓
+Validation
+        ↓
+Evaluation
+        ↓
+Image Inference
+        ↓
+Video Inference
+
+```
 
 ---
 
@@ -121,18 +174,41 @@ The project covers a complete computer vision workflow:
 
 ---
 
-# 2. 📋 Prerequisites
+# 2. 🎯 Project Objectives
+
+The main objectives of this project are:
+
+- Build a multi-class football object detection system.
+- Fine-tune a pre-trained YOLOv8 model on a custom dataset.
+- Work with YOLO-format annotated datasets.
+- Implement a modular Python-based Computer Vision project.
+- Evaluate object detection performance using standard metrics.
+- Run inference on unseen images and videos.
+- Understand the complete object detection lifecycle from training to deployment-ready inference.
+
+# 3. 📋 Prerequisites
+
+Basic knowledge of the following concepts is recommended:
+
+- Python
+- NumPy
+- Pandas
+- Deep Learning fundamentals
+- Computer Vision fundamentals
+- Object Detection concepts
+- PyTorch basics
+- YOLO architecture
+
+Recommended tools:
 
 - Python 3.10+
-- PyTorch Fundamentals
-- Computer Vision Basics
-- Deep Learning Fundamentals
-- NumPy & Pandas
-- VSCode / Jupyter Notebook
+- VS Code
+- Git
+- Google Colab or CUDA-enabled GPU for training
 
 ---
 
-# 3. 📚 Libraries
+# 4. 📚 Libraries and Technologies
 
 ```txt
 ultralytics
@@ -144,25 +220,42 @@ matplotlib
 pillow
 scikit-learn
 jupyter
+Roboflow
 ```
+
+Main Technologies :
+| Technology | Purpose |
+| ----------- | ---------------------------------- |
+| Python | Core programming language |
+| PyTorch | Deep Learning framework |
+| Ultralytics | YOLOv8 implementation |
+| YOLOv8 | Object Detection model |
+| Roboflow | Dataset preparation and annotation |
+| OpenCV | Image and video processing |
+| NumPy | Numerical computation |
+| Pandas | Data analysis |
+| Matplotlib | Visualization |
 
 ---
 
-# 4. ⚽ Dataset Structure
+# 5. ⚽ Dataset
 
-Dataset source:
+The dataset was prepared and exported using:
 
 ```text
 Roboflow
 ```
 
-Classes:
+Detection Classes:
 
-- Ball
-- Coach
-- Goalkeeper
-- Player
-- Referee
+The model detects 5 classes :
+| Class ID | Class |
+| -------: | ---------- |
+| 0 | Ball |
+| 1 | Coach |
+| 2 | Goalkeeper |
+| 3 | Player |
+| 4 | Referee |
 
 Dataset structure:
 
@@ -180,119 +273,160 @@ dataset/
 │   └── labels/
 ├── data.yaml
 |
-└── raw/
-    └── data/raw/football_detection.v1i.yolov8.zip
+├── raw/
+|     └── data/raw/football_detection.v1i.yolov8.zip
+|
+└── videos (For inference)
 ```
 
----
+The dataset uses the YOLO annotation format.
 
-# 5. 🚀 Computer Vision Workflow
+Each annotation contains:
+
+```
+class_id
+x_center
+y_center
+width
+height
+```
+
+## The bounding box coordinates are normalized between 0 and 1.
+
+# 6. 🚀 Computer Vision Workflow
 
 ```text
-Dataset Collection
-        ↓
-EDA
-        ↓
-Preprocessing
-        ↓
-Training
-        ↓
+Dataset
+   ↓
+Dataset Preparation
+   ↓
+YOLO Annotation Format
+   ↓
+Transfer Learning
+   ↓
+YOLOv8 Training
+   ↓
+Validation
+   ↓
 Evaluation
-        ↓
-Inference
-        ↓
-Tracking
+   ↓
+Image / Video Inference
 ```
 
 ## Workflow Steps
 
-### 1. Dataset Collection
+### 1. Dataset Preparation
 
-- Collect football images
-- Annotate players and objects
-- Export YOLO dataset
+The dataset was organized into training and validation subsets using the YOLO format.
 
-### 2. Exploratory Data Analysis
+### 2. Model Initialization
 
-- Analyze class distribution
-- Analyze image quality
-- Validate annotations
+A pre-trained YOLOv8s model was used as the base model.
 
-### 3. Data Preprocessing
+### 3. Transfer Learning
 
-- Resize images
-- Validate labels
-- Prepare train/validation splits
+The pre-trained model was fine-tuned on the custom football detection dataset.
 
 ### 4. Model Training
 
-Train YOLOv8 using transfer learning.
+The model was trained using:
 
-### 5. Evaluation
+```
+Epochs: 25
+Image Size: 640 × 640
+Workers: 8
+```
 
-Evaluate using:
+### 5. Validation
+
+The trained model was evaluated using:
 
 - Precision
 - Recall
-- mAP50
-- mAP50-95
+- mAP@50
+- mAP@50–95
 
 ### 6. Inference
 
-Run predictions on unseen football images.
+The trained model was used to perform object detection on:
 
-### 7. Tracking
-
-Prepare integration with tracking algorithms.
+- Individual images
+- Image datasets
+- Football videos
 
 ---
 
-# 6. 🏗️ System Architecture
+# 7. 🏗️ System Architecture
 
 ```text
-Football Image
-       │
-       ▼
-Preprocessing
-       │
-       ▼
-YOLO Backbone
-       │
-       ▼
-Feature Extraction
-       │
-       ▼
-Detection Head
-       │
-       ▼
-Bounding Boxes
-       │
-       ├── Player
-       ├── Goalkeeper
-       ├── Referee
-       ├── Coach
-       └── Ball
+                ┌─────────────────────┐
+                │   Image / Video     │
+                │       Input         │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │   YOLOv8 Model      │
+                │    best.pt          │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │ Feature Extraction  │
+                │   + Detection Head  │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │ Bounding Boxes      │
+                │ Class Predictions   │
+                │ Confidence Scores   │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │ Annotated Image or  │
+                │ Video Output        │
+                └─────────────────────┘
 ```
 
 ---
 
-# 7. 📂 Project Structure
+# 8. 📂 Project Structure
 
 ```text
 football-player-detection/
-
-Assets/
-├── results.png
-├── confusion_matrix.png
-├── random_test1.png
-├── random_test2.png
-├── random_test3.png
-├── random_test4.png
-├── random_test5.png
-└── val_batch0_pred.jpg
+│
+├──Assets/
+|      ├── results.png
+|      ├── confusion_matrix.png
+|      ├── val_batch0_pred.jpg
+|      ├── random_test1.png
+|      ├── random_test2.png
+|      ├── random_test3.png
+|      ├── random_test4.png
+|      ├── random_test5.png
+|      ├── istockphoto-1426217303-640_adpp_is.mp4
+|      └── istockphoto-1858962759-640_adpp_is.mp4
 │
 ├── data/
-│   └── dataset/
+│   ├── dataset/
+│   │   ├── train/
+│   │   │   ├── images/
+│   │   │   └── labels/
+│   │   │
+│   │   ├── valid/
+│   │   │   ├── images/
+│   │   │   └── labels/
+│   │   │
+│   │   ├── test/
+│   │   │   └── images/
+│   │   │
+│   │   └── data.yaml
+│   │
+|   |──raw
+|   |
+│   └── videos/
 │
 ├── models/
 │   └── best.pt
@@ -310,7 +444,7 @@ Assets/
 │   ├── evaluate.py
 │   └── config.py
 │
-├── notebooks/
+|
 │
 ├── requirements.txt
 ├── README.md
@@ -319,7 +453,7 @@ Assets/
 
 ---
 
-# 8. 🧠 Model Information
+# 9. 🧠 Model Information
 
 ## Base Model
 
@@ -331,6 +465,12 @@ YOLOv8s
 
 ```text
 Ultralytics YOLOv8
+```
+
+## Task
+
+```
+Multi-Class Object Detection
 ```
 
 ## Hardware
@@ -348,11 +488,50 @@ Image Size: 640
 Workers: 8
 ```
 
+## Model Classes
+
+```
+Ball
+Coach
+Goalkeeper
+Player
+Referee
+```
+
+## Model Architecture
+
+YOLOv8 consists of:
+
+```
+Input Image
+      ↓
+Backbone
+      ↓
+Feature Extraction
+      ↓
+Neck
+      ↓
+Feature Fusion
+      ↓
+Detection Head
+      ↓
+Bounding Boxes
+      ↓
+Class Predictions
+```
+
+The model performs:
+
+- Feature extraction
+- Object localization
+- Class prediction
+- Confidence estimation
+
 ---
 
-# 9. 🎯 Object Detection Pipeline
+# 10. 🎯 Object Detection Pipeline
 
-The detection pipeline performs:
+The detection pipeline performs multi-class object detection :
 
 - Player Detection
 - Goalkeeper Detection
@@ -363,233 +542,345 @@ The detection pipeline performs:
 Pipeline:
 
 ```text
-Input Image
-      ↓
-Preprocessing
-      ↓
-YOLOv8
-      ↓
+Input Image / Video
+        ↓
+Image Preprocessing
+        ↓
+YOLOv8 Backbone
+        ↓
+Feature Extraction
+        ↓
+Detection Head
+        ↓
 Bounding Boxes
-      ↓
+        ↓
 Class Prediction
-      ↓
-Confidence Scores
+        ↓
+Confidence Filtering
+        ↓
+Annotated Output
+```
+
+The model returns:
+
+- Bounding box coordinates
+- Detected object class
+- Confidence score
+
+Example:
+
+```
+Detection:
+    Class: Player
+    Confidence: 0.94
+    Bounding Box: [x1, y1, x2, y2]
 ```
 
 ---
 
-# 10. 🏃 Object Tracking Pipeline
+# 11. 🔍 Inference
 
-Future tracking pipeline:
+Inference is performed using the trained:
 
-```text
-Video Input
-      ↓
-YOLO Detection
-      ↓
-Object Association
-      ↓
-ByteTrack / DeepSORT
-      ↓
-Persistent IDs
-      ↓
-Football Analytics
+```
+models/best.pt
 ```
 
----
+The inference logic is implemented in:
 
-# 11. 📊 Evaluation Pipeline
-
-Metrics used:
-
-- Precision
-- Recall
-- mAP50
-- mAP50-95
-
-Evaluation command:
-
-```bash
-python src/validate.py
+```
+src/predict.py
 ```
 
----
+The prediction pipeline supports:
 
-# 12. 📈 Model Performance & Results
+- Image inference
+- Video inference
+- Test dataset inference
+- Random validation image inference
 
-## Overall Performance
+### Image inference
 
-| Metric    | Score  |
-| --------- | ------ |
-| Precision | 91.60% |
-| Recall    | 85.61% |
-| mAP50     | 91.50% |
-| mAP50-95  | 70.90% |
-
----
-
-## Per-Class Performance
-
-| Class      | Precision | Recall | mAP50 | mAP50-95 |
-| ---------- | --------- | ------ | ----- | -------- |
-| Ball       | 94.7%     | 55.6%  | 73.4% | 38.0%    |
-| Coach      | 80.1%     | 92.1%  | 92.9% | 75.6%    |
-| Goalkeeper | 90.6%     | 87.4%  | 93.7% | 75.0%    |
-| Player     | 97.2%     | 97.8%  | 99.2% | 85.3%    |
-| Referee    | 95.4%     | 95.2%  | 98.3% | 80.5%    |
-
----
-
-## Model Summary
-
-```text
-Ultralytics YOLOv8.2.103
-Python 3.12.13
-Torch 2.11.0 + CUDA 12.8
-
-Model: YOLOv8s
-
-Layers: 168
-Parameters: 11,127,519
-GFLOPs: 28.4
+```
+python -m src.predict \
+    --source path/to/image.jpg
 ```
 
+Example :
+
+```
+python -m src.predict \
+    --source data/inference/images/football.jpg
+```
+
+### Video Inference
+
+```
+python -m src.predict \
+    --source path/to/video.mp4
+```
+
+Example:
+
+```
+python -m src.predict \
+    --source data/videos/match.mp4
+```
+
+### Custom Confidence Threshold
+
+```
+python -m src.predict \
+    --source data/videos/match.mp4 \
+    --conf 0.15
+```
+
+The confidence threshold controls the minimum confidence required for a detection to be displayed.
+
+### Inference Output
+
+The annotated prediction results are saved inside:
+
+```
+outputs/inference/
+```
+
+The output contains:
+
+- Detected bounding boxes
+- Class labels
+- Confidence scores
+
 ---
 
-## Results Visualization
+# 12. 📊 Evaluation
+
+The trained model is evaluated using the validation dataset.
+
+The evaluation logic is implemented in:
+
+```
+src/validate.py
+```
+
+The model is evaluated using standard object detection metrics.
+
+### Precision
+
+Precision measures how many of the model's predicted detections are correct.
+
+```
+Precision =
+True Positives /
+(True Positives + False Positives)
+```
+
+### Recall
+
+Recall measures how many of the actual objects were successfully detected.
+
+```
+Recall =
+True Positives /
+(True Positives + False Negatives)
+```
+
+### mAP@50
+
+Mean Average Precision calculated using an IoU threshold of 0.50.
+
+### mAP@50–95
+
+Mean Average Precision averaged across IoU thresholds from:
+
+```
+0.50 → 0.95
+```
+
+This provides a stricter evaluation of localization quality.
+
+---
+
+# 13. 📈 Model Performance and Results
+
+The trained YOLOv8 model achieved the following validation results:
+
+```
+| Metric    |      Score |
+| --------- | ---------: |
+| Precision | **91.60%** |
+| Recall    | **85.61%** |
+| mAP@50    | **91.50%** |
+| mAP@50–95 | **70.90%** |
+```
+
+### Per-Class Performance
+
+```
+| Class      | Precision | Recall | mAP@50 | mAP@50–95 |
+| ---------- | --------: | -----: | -----: | --------: |
+| Ball       |     94.8% |  55.4% |  73.1% |     37.2% |
+| Coach      |     80.7% |  91.6% |  92.9% |     75.7% |
+| Goalkeeper |     90.7% |  87.3% |  93.5% |     75.0% |
+| Player     |     97.2% |  97.8% |  99.2% |     85.0% |
+| Referee    |     95.3% |  95.0% |  98.2% |     80.2% |
+```
+
+The model achieved its strongest performance on players and referees.
+
+The football class was more challenging due to:
+
+- Small object size
+- Fast movement
+- Motion blur
+- Occlusion
+- Complex backgrounds
 
 ### Training Results
 
-<img src='![Results](Assets/results.png)'>
+<p align="center"> <img src="Assets/results.png" width="750"> </p>
 
 ### Confusion Matrix
 
-<img src='![confusionMatrix](Assets/confusion_matrix.png)'>
+<p align="center"> <img src="Assets/confusion_matrix.png" width="650"> </p>
 
 ### Validation Predictions
 
-<img src='![predictions](Assets/val_batch0_pred.jpg)'>
+## <p align="center"> <img src="Assets/val_batch0_pred.jpg" width="750"> </p>
+
+# 15. ⚙️ Environment Setup
+
+### Clone the Repository
+
+```
+git clone "https://github.com/salmahmdun/Football-Player-Detection-using-YOLOv8"
+cd football-player-detection
+```
+
+### Create a Virtual Environment
+
+```python -m venv venv
+
+```
+
+### Activate the Environment
+
+#### Windows
+
+```
+venv\Scripts\activate
+```
+
+#### Git Bash
+
+```
+source venv/Scripts/activate
+```
+
+#### Linux / macOS
+
+```
+source venv/bin/activate
+```
+
+### Install Dependencies
+
+```pip install -r requirements.txt
+
+```
 
 ---
 
-# 13. ⚙️ Environment Setup
+# 15. ▶️ Usage
 
-```bash
-python -m venv env
+## Train the Model
+
+```
+python -m src.train
 ```
 
-Activate environment:
+## Validate the Model
 
-Windows:
-
-```bash
-env\Scripts\activate
+```
+python -m src.validate
 ```
 
-Git Bash:
+## Run Visual Evaluation
 
-```bash
-source env/Scripts/activate
+```
+python -m src.evaluate
 ```
 
-Install dependencies:
+## Run Image or Video Inference
 
-```bash
+```
+python -m src.predict \
+    --source path/to/image_or_video
+```
+
+---
+
+# 16. 📦 Requirements
+
+The main dependencies include:
+
+```
+ultralytics
+torch
+opencv-python
+numpy
+pandas
+matplotlib
+pillow
+scikit-learn
+```
+
+Install all dependencies using:
+
+```
 pip install -r requirements.txt
 ```
-
----
-
-# 14. 📦 Requirements
-
-## Software
-
-- Python 3.10+
-- VSCode
-- Git
-- Jupyter Notebook
 
 ## Hardware
 
 ### Training
 
-- Tesla T4 / RTX GPU
-- 12GB+ VRAM
+Recommended:
+
+```
+NVIDIA GPU
+12GB+ VRAM recommended
+```
+
+The model was trained using a GPU environment.
 
 ### Inference
 
-- CPU Supported
-- GPU Recommended
+Inference can run on:
+
+- CPU
+- GPU
+
+GPU inference is recommended for faster video processing.
 
 ---
 
-# 15. 🎯 Development Plan
+# 17. 🧠 Computer Vision Concepts Applied
 
-## Phase 1
-
-- Environment setup
-
-## Phase 2
-
-- Dataset exploration
-
-## Phase 3
-
-- Data preprocessing
-
-## Phase 4
-
-- YOLOv8 training
-
-## Phase 5
-
-- Evaluation
-
-## Phase 6
-
-- Inference
-
-## Phase 7
-
-- Object tracking
-
----
-
-# 16. 🧠 Computer Vision Concepts Applied
-
-| Concept               | Applied In         |
-| --------------------- | ------------------ |
-| CNN                   | Feature Extraction |
-| Object Detection      | YOLOv8             |
-| Transfer Learning     | Fine-Tuning        |
-| Bounding Boxes        | Localization       |
-| IoU                   | Evaluation         |
-| NMS                   | Post Processing    |
-| Multi-Object Tracking | Future Work        |
-
----
-
-# 17. 🎯 First Coding Goals
-
-### Goal 1
-
-Prepare the dataset.
-
-### Goal 2
-
-Train YOLOv8.
-
-### Goal 3
-
-Evaluate the model.
-
-### Goal 4
-
-Run inference.
-
-### Goal 5
-
-Implement tracking.
+```
+| Concept                       | Applied In                      |
+| ----------------------------- | ------------------------------- |
+| Convolutional Neural Networks | Visual Feature Extraction       |
+| Object Detection              | YOLOv8                          |
+| Transfer Learning             | Fine-Tuning a Pre-Trained Model |
+| Bounding Boxes                | Object Localization             |
+| IoU                           | Detection Evaluation            |
+| Non-Maximum Suppression       | Duplicate Detection Filtering   |
+| Confidence Scores             | Prediction Filtering            |
+| Multi-Class Detection         | Football Entity Classification  |
+| Image Inference               | Object Prediction               |
+| Video Inference               | Frame-by-Frame Detection        |
+```
 
 ---
 
@@ -610,52 +901,67 @@ A football analytics AI system capable of:
 
 # 19. 🔮 Future Improvements
 
-- YOLO11 Migration
-- ByteTrack Integration
-- DeepSORT Integration
-- Team Classification
-- Player Re-identification
-- Ball Possession Analysis
-- Heatmaps
-- Tactical Analysis
-- Event Detection
-- Real-Time Deployment
+Potential future improvements include:
+
+- Multi-object tracking using ByteTrack or DeepSORT
+- Player re-identification
+- Team classification based on jersey appearance
+- Ball possession analysis
+- Player trajectory analysis
+- Heatmap generation
+- Tactical analysis
+- Event detection
+- Real-time camera inference
+- Real-time deployment
 
 ---
 
 # 20. 📌 Final Notes
 
-This project focuses on:
+This project demonstrates a complete Computer Vision workflow:
+
+```
+Dataset
+    ↓
+Dataset Preparation
+    ↓
+Transfer Learning
+    ↓
+YOLOv8 Training
+    ↓
+Validation
+    ↓
+Evaluation
+    ↓
+Image Inference
+    ↓
+Video Inference
+```
+
+The project focuses on:
 
 - Computer Vision
 - Object Detection
-- Multi-Object Tracking
-- Sports Analytics
 - YOLOv8 Fine-Tuning
+- Transfer Learning
+- Multi-Class Detection
+- Model Evaluation
+- Image Inference
+- Video Inference
 - Practical AI Engineering
 
-Pipeline:
+The codebase is organized as a modular Python project, separating:
 
-```text
-Dataset
-    ↓
-Preprocessing
+```
+Configuration
     ↓
 Training
+    ↓
+Validation
     ↓
 Evaluation
     ↓
 Inference
-    ↓
-Tracking
-    ↓
-Deployment
 ```
 
-Main Focus Areas:
-
-- Football Analytics
-- Object Detection
-- Multi-Object Tracking
-- Sports AI
-- Practical AI Engineering
+This structure makes the project easier to maintain, reuse, and extend for future football analytics applications.
