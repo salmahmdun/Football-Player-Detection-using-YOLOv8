@@ -2,16 +2,6 @@
 
 ---
 
-<p align="center">
-  <b>Multi-Class Football Object Detection using YOLOv8</b>
-</p>
-
-<p align="center">
-  <img src="Assets/results.png" width="750">
-</p>
-
----
-
 ✒️ **Author:** Salma Hamdun | 📅 **Date:** 30/06/2026 | 🔖 **Version:** 1.0
 
 ---
@@ -59,14 +49,14 @@ The model detects five classes:
 ## 🖼️ Image Detection Results
 
 <p align="center">
-  <img src="Assets/random_test1.png" width="32%">
-  <img src="Assets/random_test2.png" width="32%">
-  <img src="Assets/random_test3.png" width="32%">
+  <img src="./Assets/random_test1.jpg" width="32%">
+  <img src="./Assets/random_test2.jpg" width="32%">
+  <img src="./Assets/random_test3.jpg" width="32%">
 </p>
 
 <p align="center">
-  <img src="Assets/random_test4.png" width="32%">
-  <img src="Assets/random_test5.png" width="32%">
+  <img src="./Assets/random_test4.jpg" width="32%">
+  <img src="./Assets/random_test5.jpg" width="32%">
 </p>
 
 ---
@@ -77,40 +67,28 @@ The trained model was also tested on football videos to perform frame-by-frame o
 
 ### Video 1
 
-<p align="center">
-  <video src="Assets/istockphoto-1426217303-640_adpp_is.mp4" width="700" controls></video>
-</p>
+[▶️ Watch Video 1](./Assets/istockphoto-1426217303-640_adpp_is.mp4)
 
 ### Video 2
 
-<p align="center">
-  <video src="Assets/istockphoto-1858962759-640_adpp_is.mp4" width="700" controls></video>
-</p>
-
-> **Note:** GitHub README pages may not render HTML video players consistently. If the videos do not play directly, they can be opened from the repository's `Assets/` folder.
-
----
+[▶️ Watch Video 2](./Assets/istockphoto-1858962759-640_adpp_is.mp4)
 
 ## 📊 Training Results
 
 <p align="center">
-  <img src="Assets/results.png" width="750">
+  <img src="./Assets/results.png" width="750">
 </p>
-
----
 
 ## 🔥 Confusion Matrix
 
 <p align="center">
-  <img src="Assets/confusion_matrix.png" width="650">
+  <img src="./Assets/confusion_matrix.png" width="650">
 </p>
-
----
 
 ## 🔍 Validation Predictions
 
 <p align="center">
-  <img src="Assets/val_batch0_pred.jpg" width="750">
+  <img src="./Assets/val_batch0_pred.jpg" width="750">
 </p>
 
 ---
