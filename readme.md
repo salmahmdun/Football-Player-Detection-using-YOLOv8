@@ -93,7 +93,7 @@ The trained model was also tested on football videos to perform frame-by-frame o
 
 ---
 
-# 1. 📌 Project Overview
+# 📌 Project Overview
 
 Football is a challenging Computer Vision environment due to:
 
@@ -152,7 +152,7 @@ Video Inference
 
 ---
 
-# 2. 🎯 Project Objectives
+# 🎯 Project Objectives
 
 The main objectives of this project are:
 
@@ -164,7 +164,9 @@ The main objectives of this project are:
 - Run inference on unseen images and videos.
 - Understand the complete object detection lifecycle from training to deployment-ready inference.
 
-# 3. 📋 Prerequisites
+---
+
+# 📋 Prerequisites
 
 Basic knowledge of the following concepts is recommended:
 
@@ -186,7 +188,7 @@ Recommended tools:
 
 ---
 
-# 4. 📚 Libraries and Technologies
+# 📚 Libraries and Technologies
 
 ```txt
 ultralytics
@@ -216,7 +218,7 @@ Main Technologies :
 
 ---
 
-# 5. ⚽ Dataset
+# ⚽ Dataset
 
 The dataset was prepared and exported using:
 
@@ -269,9 +271,11 @@ width
 height
 ```
 
-## The bounding box coordinates are normalized between 0 and 1.
+The bounding box coordinates are normalized between 0 and 1.
 
-# 6. 🚀 Computer Vision Workflow
+---
+
+# 🚀 Computer Vision Workflow
 
 ```text
 Dataset
@@ -334,7 +338,7 @@ The trained model was used to perform object detection on:
 
 ---
 
-# 7. 🏗️ System Architecture
+# 🏗️ System Architecture
 
 ```text
                 ┌─────────────────────┐
@@ -370,7 +374,7 @@ The trained model was used to perform object detection on:
 
 ---
 
-# 8. 📂 Project Structure
+# 📂 Project Structure
 
 ```text
 football-player-detection/
@@ -431,7 +435,7 @@ football-player-detection/
 
 ---
 
-# 9. 🧠 Model Information
+# 🧠 Model Information
 
 ## Base Model
 
@@ -507,7 +511,7 @@ The model performs:
 
 ---
 
-# 10. 🎯 Object Detection Pipeline
+# 🎯 Object Detection Pipeline
 
 The detection pipeline performs multi-class object detection :
 
@@ -556,7 +560,7 @@ Detection:
 
 ---
 
-# 11. 🔍 Inference
+# 🔍 Inference
 
 Inference is performed using the trained:
 
@@ -631,7 +635,7 @@ The output contains:
 
 ---
 
-# 12. 📊 Evaluation
+# 📊 Evaluation
 
 The trained model is evaluated using the validation dataset.
 
@@ -679,7 +683,7 @@ This provides a stricter evaluation of localization quality.
 
 ---
 
-# 13. 📈 Model Performance and Results
+# 📈 Model Performance and Results
 
 The trained YOLOv8 model achieved the following validation results:
 
@@ -769,7 +773,7 @@ source venv/bin/activate
 
 ---
 
-# 15. ▶️ Usage
+# ▶️ Usage
 
 ## Train the Model
 
@@ -798,7 +802,7 @@ python -m src.predict \
 
 ---
 
-# 16. 📦 Requirements
+# 📦 Requirements
 
 The main dependencies include:
 
@@ -843,7 +847,7 @@ GPU inference is recommended for faster video processing.
 
 ---
 
-# 17. 🧠 Computer Vision Concepts Applied
+# 🧠 Computer Vision Concepts Applied
 
 ```
 | Concept                       | Applied In                      |
@@ -862,7 +866,7 @@ GPU inference is recommended for faster video processing.
 
 ---
 
-# 18. ✅ Expected Final Result
+# ✅ Expected Final Result
 
 A football analytics AI system capable of:
 
@@ -877,7 +881,7 @@ A football analytics AI system capable of:
 
 ---
 
-# 19. 🔮 Future Improvements
+# 🔮 Future Improvements
 
 Potential future improvements include:
 
@@ -894,7 +898,7 @@ Potential future improvements include:
 
 ---
 
-# 20. 📌 Final Notes
+# 📌 Final Notes
 
 This project demonstrates a complete Computer Vision workflow:
 
